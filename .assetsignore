@@ -1,0 +1,6 @@
+# Files Cloudflare should NOT serve on vintage64tx.com
+contact-worker/
+README.md
+wrangler.toml
+.assetsignore
+.git/

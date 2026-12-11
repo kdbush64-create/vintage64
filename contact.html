@@ -131,36 +131,42 @@
               <input type="text" name="v64_system_check" id="v64_system_check" tabindex="-1" autocomplete="off">
             </div>
 
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div class="name-row">
               <div class="field">
                 <label for="first_name">First Name <span aria-hidden="true">*</span></label>
-                <input type="text" id="first_name" name="first_name" required minlength="2" maxlength="50" title="2-50 letters A-Z, with at most one hyphen or space. Apostrophes like O'Brien are fine." autocomplete="given-name" placeholder="First name">
+                <input type="text" id="first_name" aria-describedby="err-first_name" name="first_name" required minlength="2" maxlength="50" title="2-50 letters A-Z, with at most one hyphen or space. Apostrophes like O'Brien are fine." autocomplete="given-name" placeholder="First name">
+                <p class="field-error" id="err-first_name" aria-live="polite" hidden></p>
               </div>
               <div class="field">
                 <label for="last_name">Last Name <span aria-hidden="true">*</span></label>
-                <input type="text" id="last_name" name="last_name" required minlength="2" maxlength="50" title="2-50 letters A-Z, with at most one hyphen or space. Apostrophes like O'Brien are fine." autocomplete="family-name" placeholder="Last name">
+                <input type="text" id="last_name" aria-describedby="err-last_name" name="last_name" required minlength="2" maxlength="50" title="2-50 letters A-Z, with at most one hyphen or space. Apostrophes like O'Brien are fine." autocomplete="family-name" placeholder="Last name">
+                <p class="field-error" id="err-last_name" aria-live="polite" hidden></p>
               </div>
             </div>
 
             <div class="field">
               <label for="email">Email Address <span aria-hidden="true">*</span></label>
-              <input type="email" id="email" name="email" required maxlength="254" autocomplete="email" placeholder="you@example.com">
+              <input type="email" id="email" aria-describedby="err-email" name="email" required maxlength="254" autocomplete="email" placeholder="you@example.com">
+                <p class="field-error" id="err-email" aria-live="polite" hidden></p>
             </div>
 
             <div class="field">
               <label for="service">What are you looking for? <span aria-hidden="true">*</span></label>
-              <select id="service" name="service" required>
+              <select id="service" aria-describedby="err-service" name="service" required>
                 <option value="">— Select a service —</option>
                 <option value="Web Build">Website Design</option>
                 <option value="Linux Migration">Linux Migration / Phoenix Conversion</option>
                 <option value="TPM Consulting">TPM / Project Consulting</option>
                 <option value="General Inquiry">General Inquiry / Not Sure</option>
               </select>
+                <p class="field-error" id="err-service" aria-live="polite" hidden></p>
             </div>
 
             <div class="field">
               <label for="message">Tell me what's going on <span aria-hidden="true">*</span></label>
-              <textarea id="message" name="message" required minlength="10" maxlength="5000" rows="6" placeholder="Describe the machine, the website idea, or what you're trying to solve. The more context, the better I can help."></textarea>
+              <textarea id="message" aria-describedby="err-message" name="message" required minlength="10" maxlength="5000" rows="6" placeholder="Describe the machine, the website idea, or what you're trying to solve. The more context, the better I can help."></textarea>
+                <p class="field-error" id="err-message" aria-live="polite" hidden></p>
+                <p class="field-count" id="count-message" hidden></p>
             </div>
 
             <button type="submit" class="submit" id="submitBtn">
@@ -258,6 +264,99 @@
       feedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
+    // ── Field checks (shown as soon as something is wrong; the form handler checks again) ──
+    var NAME_RE = /^[A-Za-z]+(?:'[A-Za-z]+)?(?:[ -][A-Za-z]+(?:'[A-Za-z]+)?)?$/;
+    var EMAIL_RE = /^[^\s@<>()",;:\\[\]]+@[^\s@<>()",;:\\[\]]+\.[^\s@<>()",;:\\[\]]{2,}$/;
+    var SERVICES = ['Web Build', 'Linux Migration', 'TPM Consulting', 'General Inquiry'];
+    function fixApos(v) { return v.replace(/[\u2018\u2019\u02BC]/g, "'"); }
+
+    function checkName(raw, label, final) {
+      var v = fixApos(raw.trim());
+      if (!v) return final ? 'Please enter your ' + label + '.' : '';
+      if (/[0-9]/.test(v)) return 'Numbers aren\'t allowed in a name.';
+      if (/[^\x00-\x7F]/.test(v.replace(/'/g, ''))) return 'Please use plain letters A-Z (for example, Jose instead of Jos\u00e9).';
+      if (/[^A-Za-z' -]/.test(v)) return 'Use letters only. Hyphens, one space and apostrophes are the only symbols allowed.';
+      if ((v.match(/[ -]/g) || []).length > 1) return 'Only one hyphen or space is allowed (like Mary-Jane or De Leon).';
+      if (v.length > 50) return 'Names can be up to 50 characters.';
+      if (!final) return '';
+      if (v.length < 2) return 'Please enter at least 2 letters.';
+      if (!NAME_RE.test(v)) return /'/.test(v) ? 'Apostrophes go between letters, like O\'Brien.' : 'A hyphen or space needs letters on both sides (like Mary-Jane).';
+      return '';
+    }
+    function checkEmail(raw, final) {
+      var v = raw.trim();
+      if (/\s/.test(v)) return 'Email addresses can\'t contain spaces.';
+      if (v.length > 254) return 'That email address is too long.';
+      if (!final) return '';
+      if (!v) return 'Please enter your email address.';
+      if (!EMAIL_RE.test(v)) return 'That doesn\'t look like a complete email address (like you@example.com).';
+      return '';
+    }
+    function checkService(v) { return SERVICES.indexOf(v) === -1 ? 'Please choose what you\'re looking for.' : ''; }
+    function checkMessage(raw, final) {
+      var n = Array.from(raw.trim()).length;
+      if (n > 5000) return 'Please keep your message under 5,000 characters.';
+      if (final && n < 10) return n === 0 ? 'Please tell me a little about what you need.' : 'Please add a few more words (at least 10 characters).';
+      return '';
+    }
+
+    var checks = {
+      first_name: function(v, f) { return checkName(v, 'first name', f); },
+      last_name:  function(v, f) { return checkName(v, 'last name', f); },
+      email:      checkEmail,
+      service:    function(v) { return checkService(v); },
+      message:    checkMessage
+    };
+    var touched = {};
+
+    function setError(id, msg) {
+      var el = document.getElementById(id);
+      var err = document.getElementById('err-' + id);
+      if (msg) {
+        el.setAttribute('aria-invalid', 'true');
+        err.textContent = msg;
+        err.hidden = false;
+      } else {
+        el.removeAttribute('aria-invalid');
+        err.textContent = '';
+        err.hidden = true;
+      }
+      return !msg;
+    }
+    function runCheck(id, final) {
+      return setError(id, checks[id](document.getElementById(id).value, final));
+    }
+    function validateAll() {
+      var first = null;
+      Object.keys(checks).forEach(function(id) {
+        touched[id] = true;
+        if (!runCheck(id, true) && !first) first = document.getElementById(id);
+      });
+      return first;
+    }
+
+    Object.keys(checks).forEach(function(id) {
+      var el = document.getElementById(id);
+      // While typing: flag bad characters right away; full check once the field has been left
+      el.addEventListener('input', function() {
+        runCheck(id, !!touched[id]);
+        if (!feedback.hidden && feedback.classList.contains('error') && !document.querySelector('#contactForm [aria-invalid="true"]')) feedback.hidden = true;
+      });
+      el.addEventListener('blur', function() {
+        if (el.value.trim() || touched[id]) { touched[id] = true; runCheck(id, true); }
+      });
+      if (id === 'service') el.addEventListener('change', function() { touched[id] = true; runCheck(id, true); });
+    });
+
+    // Character count near the message limit
+    var msgEl = document.getElementById('message');
+    var countEl = document.getElementById('count-message');
+    msgEl.addEventListener('input', function() {
+      var n = Array.from(msgEl.value).length;
+      countEl.hidden = n < 4500;
+      countEl.textContent = n.toLocaleString() + ' of 5,000 characters';
+    });
+
     form.addEventListener('submit', function(e) {
       e.preventDefault();
 
@@ -275,33 +374,14 @@
       var message = document.getElementById('message').value.trim();
 
       // Client-side validation (the form handler checks all of this again)
-      firstName = firstName.replace(/[\u2018\u2019\u02BC]/g, "'");
-      lastName = lastName.replace(/[\u2018\u2019\u02BC]/g, "'");
-      var nameRe = /^[A-Za-z]+(?:'[A-Za-z]+)?(?:[ -][A-Za-z]+(?:'[A-Za-z]+)?)?$/;
-      var nameOk = function(v) { return v.length >= 2 && v.length <= 50 && nameRe.test(v); };
-      if (!nameOk(firstName) || !nameOk(lastName)) {
-        showFeedback('error', 'Names must be 2-50 letters A-Z, with at most one hyphen or space (like Mary-Jane or De Leon). Apostrophes like O\'Brien are fine. Please use plain letters, for example Jose instead of Jos\u00e9.');
+      var firstInvalid = validateAll();
+      if (firstInvalid) {
+        showFeedback('error', 'Please fix the highlighted field' + (document.querySelectorAll('#contactForm [aria-invalid="true"]').length > 1 ? 's' : '') + '.');
+        firstInvalid.focus();
         return;
       }
-      var emailRe = /^[^\s@<>()",;:\\[\]]+@[^\s@<>()",;:\\[\]]+\.[^\s@<>()",;:\\[\]]{2,}$/;
-      if (email.length > 254 || !emailRe.test(email)) {
-        showFeedback('error', 'Please enter a valid email address.');
-        return;
-      }
-      var services = ['Web Build', 'Linux Migration', 'TPM Consulting', 'General Inquiry'];
-      if (services.indexOf(service) === -1) {
-        showFeedback('error', 'Please select a service.');
-        return;
-      }
-      var msgLen = Array.from(message).length;
-      if (msgLen < 10) {
-        showFeedback('error', 'Please describe what you need (at least a few words).');
-        return;
-      }
-      if (msgLen > 5000) {
-        showFeedback('error', 'Please keep your message under 5,000 characters.');
-        return;
-      }
+      firstName = fixApos(firstName);
+      lastName = fixApos(lastName);
 
       submitBtn.disabled = true;
       submitLabel.textContent = 'Sending…';
@@ -326,6 +406,9 @@
       .then(function() {
         showFeedback('success', 'Message sent. I\'ll get back to you within 24–48 hours.');
         form.reset();
+        touched = {};
+        Object.keys(checks).forEach(function(id) { setError(id, ''); });
+        countEl.hidden = true;
       })
       .catch(function() {
         showFeedback('error', 'Something went wrong. Please email me directly using the address above.');

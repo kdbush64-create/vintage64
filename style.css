@@ -618,6 +618,13 @@ a.brand:hover { color: var(--ink) !important; text-decoration: none !important; 
 }
 .field select option { background: #FFFFFF; color: var(--ink); }
 .field textarea { resize: vertical; min-height: 130px; }
+.field [aria-invalid="true"] { border-color: var(--danger); }
+.field [aria-invalid="true"]:focus { border-color: var(--danger); box-shadow: 0 0 0 4px rgba(179,38,30,0.18); }
+.field-error { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--danger); }
+.field-error::before { content: "\26A0\FE0E  "; }
+.name-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; }
+@media (max-width: 600px) { .name-row { grid-template-columns: minmax(0,1fr); gap: 0; } }
+.field-count { margin: 0; font-size: 13px; color: var(--text-dim); text-align: right; }
 .field input::placeholder, .field textarea::placeholder { color: #6B727A; }
 
 .submit {

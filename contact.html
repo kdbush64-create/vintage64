@@ -45,7 +45,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261211">
+  <link rel="stylesheet" href="style.css?v=20261211b">
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
@@ -169,9 +169,10 @@
                 <p class="field-count" id="count-message" hidden></p>
             </div>
 
-            <button type="submit" class="submit" id="submitBtn">
+            <button type="submit" class="submit" id="submitBtn" disabled aria-describedby="submitHint">
               <span id="submitLabel">Send Message</span>
             </button>
+            <p class="submit-hint" id="submitHint" aria-live="polite">Fill in your first name to continue.</p>
           </form>
         </div>
 
@@ -348,6 +349,37 @@
       if (id === 'service') el.addEventListener('change', function() { touched[id] = true; runCheck(id, true); });
     });
 
+    // ── Send button stays locked until every field passes ──
+    var hintEl = document.getElementById('submitHint');
+    var sending = false;
+    var LABELS = { first_name: 'first name', last_name: 'last name', email: 'email address', service: 'service', message: 'message' };
+    function updateSubmit() {
+      var firstBad = null;
+      Object.keys(checks).some(function(id) {
+        if (checks[id](document.getElementById(id).value, true)) { firstBad = id; return true; }
+        return false;
+      });
+      if (!sending) submitBtn.disabled = !!firstBad;
+      if (firstBad) {
+        var empty = !document.getElementById(firstBad).value.trim();
+        hintEl.textContent = firstBad === 'service'
+          ? 'Choose a service to continue.'
+          : (empty ? 'Fill in your ' : 'Fix your ') + LABELS[firstBad] + ' to continue.';
+        hintEl.hidden = false;
+      } else {
+        hintEl.textContent = '';
+        hintEl.hidden = true;
+      }
+    }
+    Object.keys(checks).forEach(function(id) {
+      var el = document.getElementById(id);
+      el.addEventListener('input', updateSubmit);
+      el.addEventListener('change', updateSubmit);
+    });
+    updateSubmit();
+    // Autofill can fill fields without typing events; recheck shortly after load
+    setTimeout(updateSubmit, 800);
+
     // Character count near the message limit
     var msgEl = document.getElementById('message');
     var countEl = document.getElementById('count-message');
@@ -383,6 +415,7 @@
       firstName = fixApos(firstName);
       lastName = fixApos(lastName);
 
+      sending = true;
       submitBtn.disabled = true;
       submitLabel.textContent = 'Sending…';
 
@@ -414,8 +447,9 @@
         showFeedback('error', 'Something went wrong. Please email me directly using the address above.');
       })
       .finally(function() {
-        submitBtn.disabled = false;
+        sending = false;
         submitLabel.textContent = 'Send Message';
+        updateSubmit();
       });
     });
   })();

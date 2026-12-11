@@ -57,6 +57,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* Page-only layout helpers: side-by-side on desktop, stacked on phones */
+    .process.tt-2col { grid-template-columns: 1fr 1fr; }
+    .process.tt-3col { grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 900px) { .process.tt-3col { grid-template-columns: 1fr; } .process.tt-3col .proc-step { border-right: none; border-top: 2px dotted var(--ink); } .process.tt-3col .proc-step:first-child { border-top: none; } }
+    @media (max-width: 600px) { .process.tt-2col { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
@@ -155,15 +162,15 @@
           <h2>VPN and antivirus, in plain English.</h2>
           <p>Here's what they actually do, and what they don't.</p>
         </div>
-        <div class="process" style="grid-template-columns:1fr 1fr;">
-          <div class="proc-step" style="border-right:1px solid var(--border);">
+        <div class="process tt-2col">
+          <div class="proc-step">
             <span class="tag mono">WHAT I USE</span>
             <h4>Surfshark VPN</h4>
             <p>I use Surfshark on my everyday computers. A VPN protects you on public Wi-Fi at coffee shops, hotels and airports, and it keeps your internet provider from seeing every site you visit. Surfshark has apps for Windows, Mac, Linux, iPhone and Android.</p>
             <p style="margin-top:12px;"><strong style="color:var(--text);">What a VPN won't do:</strong> it doesn't make you anonymous, and it won't stop scam emails, fake websites or phone scams. Common sense still does that job.</p>
             <p style="margin-top:16px;"><a href="https://surfshark.club/friend/43u5XLAw" class="btn btn-rust" target="_blank" rel="noopener sponsored">Try Surfshark with my link &#8594;</a></p>
           </div>
-          <div class="proc-step" style="border-right:none;">
+          <div class="proc-step">
             <span class="tag mono">ALREADY ON YOUR PC</span>
             <h4>Antivirus: Microsoft Defender</h4>
             <p>Windows 10 and 11 come with Microsoft Defender built in. It's free and does well in independent lab tests. For most people, that's enough. Keep it turned on and let Windows install its updates.</p>
@@ -211,26 +218,36 @@
     </section>
 
     <!-- EMAIL -->
-    <section class="section alt" id="email" aria-label="Desktop email">
+    <section class="section alt" id="email" aria-label="Email apps">
       <div class="wrap">
         <div class="section-head" style="max-width:760px;">
-          <div class="eyebrow">DESKTOP EMAIL</div>
+          <div class="eyebrow">EMAIL APPS</div>
           <h2>One inbox for all your accounts.</h2>
-          <p>A desktop email program lets you read every email account in one place, even when you're offline.</p>
+          <p>An email app lets you read every email account in one place, on your computer or your phone, without handing everything to Google or Microsoft.</p>
         </div>
-        <div class="process" style="grid-template-columns:1fr 1fr;">
-          <div class="proc-step" style="border-right:1px solid var(--border);">
-            <span class="tag mono">FOR MOST PEOPLE</span>
+        <div class="process tt-3col">
+          <div class="proc-step">
+            <span class="tag mono">COMPUTER &middot; MOST PEOPLE</span>
             <h4>Thunderbird</h4>
             <p>Free from the makers of Firefox. Easy to set up, works on Windows, Mac and Linux, and there are plenty of how-to guides if you get stuck.</p>
             <p style="margin-top:12px;"><a href="https://www.thunderbird.net/" class="card-link" target="_blank" rel="noopener">Get Thunderbird &#8594;</a></p>
           </div>
-          <div class="proc-step" style="border-right:none;">
-            <span class="tag mono">WHAT I USE</span>
+          <div class="proc-step">
+            <span class="tag mono">COMPUTER &middot; WHAT I USE</span>
             <h4>Betterbird</h4>
             <p>A fine-tuned version of Thunderbird with extra fixes and features. It's what I use every day. Start with Thunderbird, and step up to Betterbird if you want more.</p>
             <p style="margin-top:12px;"><a href="https://www.betterbird.eu/" class="card-link" target="_blank" rel="noopener">Get Betterbird &#8594;</a></p>
           </div>
+          <div class="proc-step">
+            <span class="tag mono">ANDROID &middot; WHAT I USE</span>
+            <h4>FairEmail</h4>
+            <p>I use FairEmail on my phone for all of my email accounts. It's privacy-focused and open source, and it connects straight to your email providers, so your mail stays out of Google's and Microsoft's hands. It's free, with optional paid extras, and it's packed with settings. I love it.</p>
+            <p style="margin-top:12px;"><strong style="color:var(--text);">Android only.</strong> On an iPhone, Apple's built-in Mail app works with any email account.</p>
+            <p style="margin-top:12px;"><a href="https://email.faircode.eu/" class="card-link" target="_blank" rel="noopener">Get FairEmail &#8594;</a></p>
+          </div>
+        </div>
+        <div class="note-box" style="margin-top:24px;">
+          <p><strong>Heads up for Gmail users:</strong> starting January 2027, Gmail will stop collecting mail from your other accounts, like Yahoo or Outlook, and will drop "Send mail as" for those addresses. If Gmail is your all-in-one inbox today, an email app like the ones above keeps every account in one place, Gmail included. Opening Gmail in these apps keeps working.</p>
         </div>
       </div>
     </section>

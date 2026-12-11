@@ -164,7 +164,7 @@
 
             <div class="field">
               <label for="message">Tell me what's going on <span aria-hidden="true">*</span></label>
-              <textarea id="message" aria-describedby="err-message" name="message" required minlength="10" maxlength="5000" rows="6" placeholder="Describe the machine, the website idea, or what you're trying to solve. The more context, the better I can help."></textarea>
+              <textarea id="message" aria-describedby="err-message" name="message" required minlength="10" maxlength="2000" rows="6" placeholder="Describe the machine, the website idea, or what you're trying to solve. The more context, the better I can help."></textarea>
                 <p class="field-error" id="err-message" aria-live="polite" hidden></p>
                 <p class="field-count" id="count-message" hidden></p>
             </div>
@@ -295,7 +295,7 @@
     function checkService(v) { return SERVICES.indexOf(v) === -1 ? 'Please choose what you\'re looking for.' : ''; }
     function checkMessage(raw, final) {
       var n = Array.from(raw.trim()).length;
-      if (n > 5000) return 'Please keep your message under 5,000 characters.';
+      if (n > 2000) return 'Please keep your message under 2,000 characters.';
       if (final && n < 10) return n === 0 ? 'Please tell me a little about what you need.' : 'Please add a few more words (at least 10 characters).';
       return '';
     }
@@ -353,8 +353,8 @@
     var countEl = document.getElementById('count-message');
     msgEl.addEventListener('input', function() {
       var n = Array.from(msgEl.value).length;
-      countEl.hidden = n < 4500;
-      countEl.textContent = n.toLocaleString() + ' of 5,000 characters';
+      countEl.hidden = n < 1800;
+      countEl.textContent = n.toLocaleString() + ' of 2,000 characters';
     });
 
     form.addEventListener('submit', function(e) {

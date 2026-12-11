@@ -19,7 +19,7 @@ const FROM_NAME      = "Vintage64TX Contact Form";
 const MAX_BODY_BYTES = 16 * 1024;   // whole request; a full form is far smaller
 const NAME_MIN = 2, NAME_MAX = 50;
 const EMAIL_MAX = 254;              // longest valid email address (RFC 5321)
-const MSG_MIN = 10, MSG_MAX = 5000;
+const MSG_MIN = 10, MSG_MAX = 2000;
 
 // English letters A-Z only. Each part may contain one apostrophe (O'Brien), and
 // two parts may be joined by one hyphen or one space (Mary-Jane, De Leon, O'Brien-Smith).

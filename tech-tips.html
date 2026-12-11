@@ -39,17 +39,82 @@
       {
         "@type": "Question",
         "name": "Do I need to pay for antivirus on Windows?",
-        "acceptedAnswer": { "@type": "Answer", "text": "For most people, no. Microsoft Defender is built into Windows 10 and 11, it's free, and it does well in independent lab tests. Keep it turned on and keep Windows updated." }
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For most people, no. Microsoft Defender is built into Windows 10 and 11, it's free, and it does well in independent lab tests. Keep it turned on and keep Windows updated."
+        }
       },
       {
         "@type": "Question",
         "name": "Is a VPN worth it?",
-        "acceptedAnswer": { "@type": "Answer", "text": "A VPN is worth it if you use public Wi-Fi at coffee shops, hotels or airports, or if you don't want your internet provider seeing every site you visit. It does not make you anonymous and it won't stop scam emails or fake websites." }
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It's worth it if you use public Wi-Fi at coffee shops, hotels or airports, or if you don't want your internet provider seeing every site you visit. It does not make you anonymous, and it won't stop scam emails or fake websites."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is it safe to keep all my passwords in one place?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Safer than reusing the same few passwords everywhere. Bitwarden encrypts your passwords on your own device before they're stored, so even Bitwarden can't read them. Protect it with one strong master password you don't use anywhere else, and turn on two-step login."
+        }
       },
       {
         "@type": "Question",
         "name": "What if a website doesn't work in Firefox?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Click the shield icon in the address bar and turn off Enhanced Tracking Protection for that one site. If it still doesn't work, open it in Brave, which uses the same engine as Chrome." }
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Click the shield icon in the address bar and turn off Enhanced Tracking Protection for just that site. If it still doesn't work, open it in Brave, which uses the same engine as Chrome. That's exactly what I do."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Will LibreOffice open my Word and Excel files?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. LibreOffice opens and saves Word, Excel and PowerPoint files. Very complex documents can look slightly different, and OnlyOffice is a free alternative that matches Microsoft's formatting closely."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "If I leave Gmail, will I lose my old emails?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Your old mail stays in Gmail as long as you keep the account, so there's no rush to delete it. If you want everything in one place, add both accounts to Thunderbird or Betterbird and drag your old folders into the new account. While people update their contacts, forward your Gmail to your new address."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need my own domain to leave Gmail?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Proton Mail and Tuta give you an address on their own name, like you@proton.me, and that's a fine first step. Your own domain is the step up: the address belongs to you, so if you ever change email companies, it goes with you. See my setup."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can my whole business use Forward Email?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The $3-a-month plan covers as many addresses as you need, like info@, sales@ and one for each employee, across all of your domains. If you want other people to help manage the account with their own logins and permissions, the Team plan adds that for $9 a month."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "I have an iPhone. Do these tips still work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Mostly. Bitwarden, Firefox, Brave and Forward Email all work on an iPhone. FairEmail and Fossify are Android only, but the iPhone's built-in Mail, Calendar and Contacts apps can connect to Forward Email directly."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "My computer is too slow for any of this. Now what?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "That's what my Phoenix Conversion is for. If your computer still works but has slowed to a crawl, or Microsoft says it can't run Windows 11, I can replace Windows with a fast, secure, free system, with these tools already set up. See the details."
+        }
       }
     ]
   }
@@ -322,6 +387,12 @@
             </div>
           </details>
           <details class="faq-item">
+            <summary>Is it safe to keep all my passwords in one place?</summary>
+            <div class="faq-answer">
+              <p>Safer than reusing the same few passwords everywhere. Bitwarden encrypts your passwords on your own device before they're stored, so even Bitwarden can't read them. Protect it with one strong master password you don't use anywhere else, and turn on two-step login.</p>
+            </div>
+          </details>
+          <details class="faq-item">
             <summary>What if a website doesn't work in Firefox?</summary>
             <div class="faq-answer">
               <p>Click the shield icon in the address bar and turn off Enhanced Tracking Protection for just that site. If it still doesn't work, open it in Brave, which uses the same engine as Chrome. That's exactly what I do.</p>
@@ -331,6 +402,30 @@
             <summary>Will LibreOffice open my Word and Excel files?</summary>
             <div class="faq-answer">
               <p>Yes. LibreOffice opens and saves Word, Excel and PowerPoint files. Very complex documents can look slightly different, and OnlyOffice is a free alternative that matches Microsoft's formatting closely.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>If I leave Gmail, will I lose my old emails?</summary>
+            <div class="faq-answer">
+              <p>No. Your old mail stays in Gmail as long as you keep the account, so there's no rush to delete it. If you want everything in one place, add both accounts to Thunderbird or Betterbird and drag your old folders into the new account. While people update their contacts, forward your Gmail to your new address.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Do I need my own domain to leave Gmail?</summary>
+            <div class="faq-answer">
+              <p>No. Proton Mail and Tuta give you an address on their own name, like you@proton.me, and that's a fine first step. Your own domain is the step up: the address belongs to you, so if you ever change email companies, it goes with you. <a href="#own-email">See my setup</a>.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Can my whole business use Forward Email?</summary>
+            <div class="faq-answer">
+              <p>Yes. The $3-a-month plan covers as many addresses as you need, like info@, sales@ and one for each employee, across all of your domains. If you want other people to help manage the account with their own logins and permissions, the Team plan adds that for $9 a month.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>I have an iPhone. Do these tips still work?</summary>
+            <div class="faq-answer">
+              <p>Mostly. Bitwarden, Firefox, Brave and Forward Email all work on an iPhone. FairEmail and Fossify are Android only, but the iPhone's built-in Mail, Calendar and Contacts apps can connect to Forward Email directly.</p>
             </div>
           </details>
           <details class="faq-item">

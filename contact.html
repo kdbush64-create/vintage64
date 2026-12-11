@@ -21,14 +21,14 @@
   <meta property="og:site_name" content="Vintage64TX">
   <meta property="og:title" content="Contact | Vintage64TX — Fort Worth, TX">
   <meta property="og:description" content="Get in touch with DeWayne Bush. Linux migration and static website design, DFW Metroplex.">
-  <meta property="og:image" content="https://vintage64tx.com/media/share-contact.jpg">
+  <meta property="og:image" content="https://vintage64tx.com/media/share-contact-v2.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Contact Vintage64TX in North Tarrant County, TX">
   <meta property="og:url" content="https://vintage64tx.com/contact">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Contact | Vintage64TX">
-  <meta name="twitter:image" content="https://vintage64tx.com/media/share-contact.jpg">
+  <meta name="twitter:image" content="https://vintage64tx.com/media/share-contact-v2.jpg">
   <meta name="twitter:image:alt" content="Contact Vintage64TX in North Tarrant County, TX">
   <link rel="icon" type="image/png" href="favicon-vintage64tx-chip.ico">
   <link rel="apple-touch-icon" href="favicon-vintage64tx-chip.ico">
@@ -134,17 +134,17 @@
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
               <div class="field">
                 <label for="first_name">First Name <span aria-hidden="true">*</span></label>
-                <input type="text" id="first_name" name="first_name" required autocomplete="given-name" placeholder="DeWayne">
+                <input type="text" id="first_name" name="first_name" required minlength="2" maxlength="50" title="2-50 letters A-Z, with at most one hyphen or space. Apostrophes like O'Brien are fine." autocomplete="given-name" placeholder="First name">
               </div>
               <div class="field">
                 <label for="last_name">Last Name <span aria-hidden="true">*</span></label>
-                <input type="text" id="last_name" name="last_name" required autocomplete="family-name" placeholder="Bush">
+                <input type="text" id="last_name" name="last_name" required minlength="2" maxlength="50" title="2-50 letters A-Z, with at most one hyphen or space. Apostrophes like O'Brien are fine." autocomplete="family-name" placeholder="Last name">
               </div>
             </div>
 
             <div class="field">
               <label for="email">Email Address <span aria-hidden="true">*</span></label>
-              <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@example.com">
+              <input type="email" id="email" name="email" required maxlength="254" autocomplete="email" placeholder="you@example.com">
             </div>
 
             <div class="field">
@@ -160,7 +160,7 @@
 
             <div class="field">
               <label for="message">Tell me what's going on <span aria-hidden="true">*</span></label>
-              <textarea id="message" name="message" required rows="6" placeholder="Describe the machine, the website idea, or what you're trying to solve. The more context, the better I can help."></textarea>
+              <textarea id="message" name="message" required minlength="10" maxlength="5000" rows="6" placeholder="Describe the machine, the website idea, or what you're trying to solve. The more context, the better I can help."></textarea>
             </div>
 
             <button type="submit" class="submit" id="submitBtn">
@@ -274,22 +274,32 @@
       var service = document.getElementById('service').value;
       var message = document.getElementById('message').value.trim();
 
-      // Client-side validation
-      if (!firstName || !lastName) {
-        showFeedback('error', 'Please enter your first and last name.');
+      // Client-side validation (the form handler checks all of this again)
+      firstName = firstName.replace(/[\u2018\u2019\u02BC]/g, "'");
+      lastName = lastName.replace(/[\u2018\u2019\u02BC]/g, "'");
+      var nameRe = /^[A-Za-z]+(?:'[A-Za-z]+)?(?:[ -][A-Za-z]+(?:'[A-Za-z]+)?)?$/;
+      var nameOk = function(v) { return v.length >= 2 && v.length <= 50 && nameRe.test(v); };
+      if (!nameOk(firstName) || !nameOk(lastName)) {
+        showFeedback('error', 'Names must be 2-50 letters A-Z, with at most one hyphen or space (like Mary-Jane or De Leon). Apostrophes like O\'Brien are fine. Please use plain letters, for example Jose instead of Jos\u00e9.');
         return;
       }
-      var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRe.test(email)) {
+      var emailRe = /^[^\s@<>()",;:\\[\]]+@[^\s@<>()",;:\\[\]]+\.[^\s@<>()",;:\\[\]]{2,}$/;
+      if (email.length > 254 || !emailRe.test(email)) {
         showFeedback('error', 'Please enter a valid email address.');
         return;
       }
-      if (!service) {
+      var services = ['Web Build', 'Linux Migration', 'TPM Consulting', 'General Inquiry'];
+      if (services.indexOf(service) === -1) {
         showFeedback('error', 'Please select a service.');
         return;
       }
-      if (message.length < 10) {
+      var msgLen = Array.from(message).length;
+      if (msgLen < 10) {
         showFeedback('error', 'Please describe what you need (at least a few words).');
+        return;
+      }
+      if (msgLen > 5000) {
+        showFeedback('error', 'Please keep your message under 5,000 characters.');
         return;
       }
 
@@ -304,7 +314,9 @@
           last_name: lastName,
           email: email,
           service: service,
-          message: message
+          message: message,
+          v64_system_check: document.getElementById('v64_system_check').value,
+          form_loaded_at: loadedAt
         })
       })
       .then(function(res) {
